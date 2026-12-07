@@ -169,3 +169,69 @@ Optional parameters with default values
 	  (array_expression
 		(number)
 		(number)))))
+
+===================
+Single line tag
+===================
+
+/** @internal */
+
+---
+
+(document
+  (tag
+    (tag_name)))
+
+==========================
+Single line tag no space
+==========================
+
+/** @internal*/
+
+---
+
+(document
+  (tag
+    (tag_name)))
+
+==================
+Multi-line tag
+==================
+
+/**
+ * @internal
+ */
+
+---
+
+(document
+  (tag
+    (tag_name)))
+
+=============================
+Single line tag with argument
+=============================
+
+/** @param {string} [name] */
+
+---
+
+(document
+  (tag
+    (tag_name)
+    (type)
+    (optional_identifier
+      (identifier))))
+
+================================
+Single line tag with description
+================================
+
+/** @internal This is internal. */
+
+---
+
+(document
+  (tag
+    (tag_name)
+    (description)))

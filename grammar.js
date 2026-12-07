@@ -20,6 +20,9 @@ module.exports = grammar({
     token(choice(
       // Skip over stars at the beginnings of lines
       seq(/\n/, /[ \t]*/, repeat(seq('*', /[ \t]*/))),
+      // Skip over stars not preceded by a newline, e.g. the closing star of
+      // `/** @internal */` (https://github.com/tree-sitter/tree-sitter-jsdoc/issues/34)
+      seq(/[ \t]*/, repeat1(seq('*', /[ \t]*/))),
       /\s/,
     )),
   ],
